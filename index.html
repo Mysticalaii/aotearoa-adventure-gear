@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- Home page: Aotearoa Adventure Gear. Layout follows wireframes/01-HomePage.png -->
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aotearoa Adventure Gear | Outdoor equipment for New Zealand</title>
+  <meta name="description" content="Premium outdoor and adventure gear for New Zealand: tents, packs, boots, jackets and more.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <!-- UI framework (Bootstrap 5.3.9) and icon library, both stored locally -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <!-- Custom CSS (our own styles live only in the custom-*.css files) -->
+  <link rel="stylesheet" href="css/custom-theme.css">
+  <link rel="stylesheet" href="css/custom-layout.css">
+  <link rel="stylesheet" href="css/custom-components.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== Header: logo, search, main navigation and cart ===== -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="Aotearoa Adventure Gear, go to the home page"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Show or hide the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <!-- Header search: validated by validation.js, then hands the term to the shop page -->
+          <form class="header-search ms-lg-3 my-3 my-lg-0" role="search" action="shop.html" method="get" data-header-search>
+            <div class="input-group">
+              <span class="input-group-text bg-white" aria-hidden="true"><i class="bi bi-search"></i></span>
+              <label class="visually-hidden" for="headerSearch">Search the shop</label>
+              <input id="headerSearch" name="q" type="search" class="form-control" placeholder="Search..." required minlength="2" maxlength="60" autocomplete="off" data-rules="searchTerm">
+              <button type="submit" class="visually-hidden">Search</button>
+            </div>
+          </form>
+          <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#help-panel" data-bs-toggle="offcanvas" role="button" aria-controls="help-panel">Help</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <a class="btn btn-aag cart-button" href="cart.html"><i class="bi bi-cart3" aria-hidden="true"></i> Your Cart <span class="badge rounded-pill" data-cart-count>0</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero: tagline, three feature images and the Shop Now button ===== -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="aag-eyebrow mb-2">Aotearoa Adventure Gear</p>
+        <h1 id="hero-title">Gear up for Aotearoa's wild places</h1>
+        <hr class="aag-rule">
+        <p class="aag-lead mx-auto" style="max-width: 40rem">From the Southern Alps to the Coromandel coast, kit that is tested on New Zealand tracks and built to last.</p>
+        <div class="hero__tiles">
+          <figure class="hero__tile"><a href="shop.html?cat=hike#products"><img src="images/scenes/scene-hike.svg" alt="A hiking trail winding below snow-capped peaks"></a><figcaption>Hike &amp; Trek</figcaption></figure>
+          <figure class="hero__tile"><a href="shop.html?cat=camp#products"><img src="images/scenes/scene-camp.svg" alt="An orange tent beside a lake under a starry sky"></a><figcaption>Camp &amp; Shelter</figcaption></figure>
+          <figure class="hero__tile"><a href="shop.html?cat=climb#products"><img src="images/scenes/scene-climb.svg" alt="A climber on an alpine ridge at sunrise"></a><figcaption>Climb &amp; Layers</figcaption></figure>
+        </div>
+        <a class="btn btn-aag btn-lg px-5" href="shop.html">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- ===== Featured products carousel (filled and animated by home-page.js and carousel-featured.js) ===== -->
+    <section id="featured" class="page-section page-section--tint" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 id="featured-title" class="aag-section-title">Featured Products</h2>
+        <hr class="aag-rule">
+        <div class="aag-carousel px-md-3" data-carousel aria-label="Featured products">
+          <button type="button" class="aag-carousel__btn aag-carousel__btn--prev" data-carousel-prev aria-label="Previous products"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <div class="aag-carousel__viewport">
+            <ul class="aag-carousel__track" aria-live="off"></ul>
+          </div>
+          <button type="button" class="aag-carousel__btn aag-carousel__btn--next" data-carousel-next aria-label="Next products"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          <div class="aag-carousel__controls">
+            <button type="button" class="aag-carousel__toggle" data-carousel-toggle aria-label="Pause automatic sliding"><i class="bi bi-pause-circle" aria-hidden="true"></i></button>
+            <div class="d-flex gap-2" data-carousel-dots></div>
+          </div>
+          <p class="visually-hidden" role="status" data-carousel-status></p>
+        </div>
+        <noscript><p class="text-center mt-3">Turn on JavaScript to browse the featured products, or <a href="shop.html">visit the shop</a>.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter sign-up ===== -->
+    <section id="newsletter" class="page-section" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <h2 id="newsletter-title" class="display-6">Newsletter</h2>
+            <p class="text-secondary mb-0">Trail reports, gear guides and first access to sales, once a fortnight. Unsubscribe any time.</p>
+          </div>
+          <div class="col-lg-7">
+            <form class="row g-2 align-items-start" action="#" method="post" data-newsletter novalidate>
+              <div class="col-sm">
+                <label for="newsletterEmail" class="visually-hidden">Email address</label>
+                <input id="newsletterEmail" name="email" type="email" class="form-control" placeholder="Email address" required maxlength="254" autocomplete="email" data-rules="email">
+              </div>
+              <div class="col-sm-auto"><button type="submit" class="btn btn-aag w-100">Subscribe</button></div>
+              <p class="alert alert-success d-none mt-2 mb-0" role="status" data-newsletter-note></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Popular products: one large card and four smaller ones ===== -->
+    <section id="popular" class="page-section page-section--mist" aria-labelledby="popular-title">
+      <div class="container">
+        <h2 id="popular-title" class="aag-section-title">Popular Right Now</h2>
+        <hr class="aag-rule">
+        <div class="popular-grid" data-popular-grid></div>
+        <p class="text-center mt-4"><a class="btn btn-aag-outline" href="shop.html">See the whole range</a></p>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="page-section text-center" aria-labelledby="about-title">
+      <div class="container" style="max-width: 48rem">
+        <h2 id="about-title" class="display-6">About Aotearoa Adventure Gear</h2>
+        <hr class="aag-rule">
+        <p class="aag-lead">We are a New Zealand-owned outdoor retailer for people who love wild places.</p>
+        <p>Founded by trampers and climbers, we choose every product after testing it on real tracks, huts and ridgelines. We stock fewer, better things, explain what each one is for, and repair or replace gear that lets you down. Free delivery on orders over $600 means more of your budget goes to getting outside.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer: logo, address and link columns ===== -->
+  <footer class="site-footer pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img class="footer-logo mb-3" src="images/logo-white.png" alt="Aotearoa Adventure Gear">
+          <address>Level 2, 18 Queen Street<br>Auckland 1010, New Zealand<br>0800 555 0199</address>
+        </div>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="Main menu">
+          <h3>Main menu</h3>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="#help-panel" data-bs-toggle="offcanvas" role="button">Help</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="Company">
+          <h3>Company</h3>
+          <ul class="list-unstyled">
+            <li><a href="index.html#about">The Company</a></li>
+            <li><a href="#help-panel" data-bs-toggle="offcanvas" role="button">Contact us</a></li>
+            <li><a href="shop.html">Our range</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="Discover">
+          <h3>Discover</h3>
+          <ul class="list-unstyled">
+            <li><a href="shop.html?cat=hike#products">Hike &amp; Trek</a></li>
+            <li><a href="shop.html?cat=camp#products">Camp &amp; Shelter</a></li>
+            <li><a href="shop.html?cat=climb#products">Climb &amp; Layers</a></li>
+          </ul>
+        </nav>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h3>Find us on</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="small mb-0"><i class="bi bi-c-circle" aria-hidden="true"></i> <span data-year>2026</span> Aotearoa Adventure Gear. Demonstration website for a web development assessment: no real orders are taken.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Floating anchor: scroll progress and quick jumps to each section (floating-anchor.js) ===== -->
+  <div class="floating-anchor" data-floating-anchor>
+    <ul class="floating-anchor__menu" id="anchor-menu" data-anchor-menu aria-label="Jump to a section" inert>
+      <li><a class="floating-anchor__link" href="#top" data-anchor-target="#top"><i class="bi bi-arrow-up-circle" aria-hidden="true"></i> Back to top</a></li>
+      <li><a class="floating-anchor__link" href="#featured" data-anchor-target="#featured"><i class="bi bi-stars" aria-hidden="true"></i> Featured products</a></li>
+      <li><a class="floating-anchor__link" href="#newsletter" data-anchor-target="#newsletter"><i class="bi bi-envelope-paper" aria-hidden="true"></i> Newsletter</a></li>
+      <li><a class="floating-anchor__link" href="#popular" data-anchor-target="#popular"><i class="bi bi-fire" aria-hidden="true"></i> Popular right now</a></li>
+      <li><a class="floating-anchor__link" href="#about" data-anchor-target="#about"><i class="bi bi-info-circle" aria-hidden="true"></i> About us</a></li>
+    </ul>
+    <button class="floating-anchor__fab" type="button" data-anchor-toggle aria-expanded="false" aria-controls="anchor-menu" aria-label="Page sections menu">
+      <svg class="floating-anchor__ring" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="ring-bg" cx="24" cy="24" r="21"></circle><circle class="ring-fg" cx="24" cy="24" r="21"></circle></svg>
+      <i class="bi bi-compass" aria-hidden="true"></i>
+    </button>
+    <span class="floating-anchor__label" aria-hidden="true">Jump to a section</span>
+  </div>
+
+  <!-- ===== Scripts: framework first, then our own files in dependency order ===== -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/site-chrome.js"></script>
+  <script src="js/carousel-featured.js"></script>
+  <script src="js/floating-anchor.js"></script>
+  <script src="js/home-page.js"></script>
+</body>
+</html>
