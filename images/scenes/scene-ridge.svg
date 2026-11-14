@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="t d"><title id="t">Alpine ridge line and forest</title><desc id="d">Alpine ridge line and forest</desc><defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0E8"/><stop offset="1" stop-color="#E9F1F4"/></linearGradient></defs>
+<rect width="1200" height="500" fill="url(#w)"/>
+<polygon points="0,380 200,170 400,380" fill="#4B7692"/><polygon points="250,400 520,120 800,400" fill="#2F4B4D"/>
+<polygon points="520,120 580,200 540,190 520,225 495,190 465,205" fill="#F7FAFB"/>
+<polygon points="700,420 980,200 1200,420" fill="#4B7692"/><polygon points="0,500 0,430 300,400 700,450 1000,410 1200,440 1200,500" fill="#3E6B57"/>
+<path d="M130 366.0 L156.4 420.0 L143.2 420.0 L166.0 462.0 L94.0 462.0 L116.8 420.0 L103.6 420.0 Z" fill="#3E6B57"/><rect x="125.2" y="462.0" width="9.6" height="16.8" fill="#1F3133"/><path d="M1060 364.0 L1088.6 422.5 L1074.3 422.5 L1099.0 468.0 L1021.0 468.0 L1045.7 422.5 L1031.4 422.5 Z" fill="#3E6B57"/><rect x="1054.8" y="468.0" width="10.4" height="18.2" fill="#1F3133"/><path d="M1140 400 L1162 445 L1151 445 L1170 480 L1110 480 L1129 445 L1118 445 Z" fill="#3E6B57"/><rect x="1136" y="480" width="8" height="14" fill="#1F3133"/></svg>

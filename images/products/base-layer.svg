@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="t d"><title id="t">Merino base layer top</title><desc id="d">Illustration of a merino base layer top</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EEF1"/><stop offset="1" stop-color="#CFE0E8"/></linearGradient></defs>
+<rect width="600" height="450" fill="url(#bg)"/><circle cx="470" cy="90" r="120" fill="#fff" opacity=".35"/>
+<ellipse cx="300" cy="395" rx="190" ry="20" fill="#2F4B4D" opacity=".18"/>
+<path d="M205 70 L255 90 C285 108 315 108 345 90 L395 70 L520 175 L470 250 L410 215 L405 360 L195 360 L190 215 L130 250 L80 175 Z" fill="#E9DCC3"/>
+<path d="M255 90 C285 125 315 125 345 90 C335 70 265 70 255 90Z" fill="#2F4B4D"/>
+<g stroke="#4B7692" stroke-width="8" opacity=".75"><path d="M192 250 L408 250"/><path d="M191 290 L409 290"/><path d="M190 330 L410 330"/></g>
+<path d="M130 250 L110 200 M470 250 L490 200" stroke="#B5562B" stroke-width="10" stroke-linecap="round"/></svg>

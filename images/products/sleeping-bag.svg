@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="t d"><title id="t">Minus five degree sleeping bag</title><desc id="d">Illustration of a minus five degree sleeping bag</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EEF1"/><stop offset="1" stop-color="#CFE0E8"/></linearGradient></defs>
+<rect width="600" height="450" fill="url(#bg)"/><circle cx="470" cy="90" r="120" fill="#fff" opacity=".35"/>
+<ellipse cx="300" cy="395" rx="190" ry="20" fill="#2F4B4D" opacity=".18"/>
+<path d="M300 52 C385 52 418 108 410 170 C402 250 372 335 350 372 C338 392 262 392 250 372 C228 335 198 250 190 170 C182 108 215 52 300 52Z" fill="#2F4B4D"/>
+<ellipse cx="300" cy="96" rx="70" ry="34" fill="#1F3133"/><ellipse cx="300" cy="102" rx="54" ry="24" fill="#4B7692"/>
+<path d="M300 135 L300 385" stroke="#E9DCC3" stroke-width="7" stroke-dasharray="14 10"/>
+<g stroke="#4B7692" stroke-width="9" stroke-linecap="round" opacity=".75"><path d="M208 190 C250 208 350 208 392 190"/><path d="M215 242 C255 260 345 260 385 242"/><path d="M228 294 C262 310 338 310 372 294"/><path d="M243 342 C268 355 332 355 357 342"/></g>
+<circle cx="300" cy="135" r="10" fill="#D9822B"/><path d="M232 70 C214 90 214 120 224 140" fill="none" stroke="#D9822B" stroke-width="6" stroke-linecap="round"/></svg>
