@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- Shopping cart page, step 1 of 3: Aotearoa Adventure Gear. Layout follows wireframes/04-ShoppingCartPage.png -->
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | Aotearoa Adventure Gear</title>
+  <meta name="description" content="Review your cart, change quantities and apply a discount code.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/custom-theme.css">
+  <link rel="stylesheet" href="css/custom-layout.css">
+  <link rel="stylesheet" href="css/custom-components.css">
+</head>
+<body data-page="cart">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="Aotearoa Adventure Gear, go to the home page"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Show or hide the menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#help-panel" data-bs-toggle="offcanvas" role="button" aria-controls="help-panel">Help</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-aag cart-button" href="cart.html"><i class="bi bi-cart3" aria-hidden="true"></i> Your Cart <span class="badge rounded-pill" data-cart-count>0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Checkout progress -->
+    <div class="page-section--mist"><div class="container">
+      <ol class="checkout-steps" aria-label="Checkout progress">
+        <li class="is-active"><a href="cart.html" aria-current="step">1. Shopping Cart</a></li>
+        <li><span>2. Shipping Details</span></li>
+        <li><span>3. Payment Options</span></li>
+      </ol>
+    </div></div>
+
+    <section class="page-section" aria-labelledby="cart-title">
+      <div class="container">
+        <div id="cart-empty" class="text-center py-5 d-none">
+          <i class="bi bi-cart-x display-3 text-secondary" aria-hidden="true"></i>
+          <h1 class="h3 mt-3">Your cart is empty</h1>
+          <p class="text-secondary">Add some gear and it will show up here.</p>
+          <a class="btn btn-aag" href="shop.html">Browse the shop</a>
+        </div>
+
+        <div id="cart-content" class="row g-4 g-lg-5">
+          <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-baseline border-bottom pb-2">
+              <h1 id="cart-title" class="h3 mb-0">Shopping Cart</h1>
+              <span id="item-count" class="text-secondary" role="status"></span>
+            </div>
+            <div id="cart-lines"></div>
+            <div class="d-flex gap-2 mt-4">
+              <button id="next-btn" type="button" class="btn btn-aag btn-lg px-5">Next</button>
+              <button id="cancel-btn" type="button" class="btn btn-aag-light btn-lg px-4">Cancel</button>
+            </div>
+          </div>
+
+          <aside class="col-lg-4" aria-labelledby="summary-title">
+            <div class="summary-card">
+              <h2 id="summary-title">Summary</h2>
+              <form id="coupon-form" class="mb-3" novalidate>
+                <label class="form-label text-uppercase small" for="couponCode">Enter coupon code</label>
+                <div class="input-group">
+                  <input id="couponCode" name="couponCode" type="text" class="form-control" maxlength="20" autocomplete="off" placeholder="e.g. KIWI10" required data-rules="couponCode">
+                  <button class="btn btn-aag" type="submit">Apply</button>
+                </div>
+                <p class="small mt-2 mb-0" data-coupon-status role="status"></p>
+              </form>
+              <p id="coupon-applied" class="alert alert-success py-2 small d-none">
+                <span id="coupon-applied-text"></span> <button id="remove-coupon" type="button" class="btn btn-link btn-sm p-0 align-baseline">Remove</button>
+              </p>
+              <div id="summary-totals"></div>
+              <div id="free-ship-banner" class="free-ship-banner mt-3 d-none" role="status"></div>
+              <p class="small text-secondary mt-3 mb-0">Shipping is confirmed at the next step. Free standard delivery on orders over $600.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirm before emptying the cart -->
+  <div class="modal fade" id="cancel-modal" tabindex="-1" aria-labelledby="cancel-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="cancel-title">Empty your cart?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">This removes every item and any discount code. You can add them again from the shop.</div>
+      <div class="modal-footer"><button type="button" class="btn btn-aag-light" data-bs-dismiss="modal">Keep my items</button><button id="confirm-clear" type="button" class="btn btn-danger">Empty cart</button></div>
+    </div></div>
+  </div>
+
+  <footer class="footer-simple text-center py-4">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="shop.html">Shop</a><a href="#help-panel" data-bs-toggle="offcanvas" role="button">Help</a></nav>
+    <p class="mt-3 mb-0 small text-secondary"><i class="bi bi-c-circle" aria-hidden="true"></i> <span data-year>2026</span> Aotearoa Adventure Gear</p>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/site-chrome.js"></script>
+  <script src="js/order-summary.js"></script>
+  <script src="js/cart-page.js"></script>
+</body>
+</html>
