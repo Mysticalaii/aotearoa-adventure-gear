@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Product detail page: Aotearoa Adventure Gear. Layout follows wireframes/03-ProductDetailPage.png.
+     The product is chosen with the address, for example product.html?id=tararua-55-pack -->
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product | Aotearoa Adventure Gear</title>
+  <meta name="description" content="Product details, model selection, similar products and customer reviews.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/custom-theme.css">
+  <link rel="stylesheet" href="css/custom-layout.css">
+  <link rel="stylesheet" href="css/custom-components.css">
+</head>
+<body data-page="product">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="Aotearoa Adventure Gear, go to the home page"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Show or hide the menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#help-panel" data-bs-toggle="offcanvas" role="button" aria-controls="help-panel">Help</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-aag cart-button" href="cart.html"><i class="bi bi-cart3" aria-hidden="true"></i> Your Cart <span class="badge rounded-pill" data-cart-count>0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container pt-4">
+      <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-name">Product</li>
+      </ol></nav>
+    </div>
+
+    <!-- Shown when the address has no valid product id -->
+    <div id="product-missing" class="container py-5 d-none">
+      <div class="alert alert-warning" role="alert"><h1 class="h4">We could not find that product</h1><p class="mb-2">The link may be old. Browse the whole range instead.</p><a class="btn btn-aag" href="shop.html">Go to the shop</a></div>
+    </div>
+
+    <!-- ===== Main product: picture left, details right ===== -->
+    <section id="product-mount" class="page-section pt-3" aria-labelledby="product-title">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-md-6">
+            <figure class="product-detail__media"><img id="product-image" src="images/products/tent.svg" alt="Product illustration"></figure>
+          </div>
+          <div class="col-md-6">
+            <h1 id="product-title" class="mb-2">Product title</h1>
+            <div id="product-rating" class="mb-3"></div>
+            <hr>
+            <form id="add-form" novalidate>
+              <div class="row g-3 align-items-end">
+                <div class="col-sm-5"><p id="product-price" class="product-detail__price mb-0" aria-live="polite">$0.00</p></div>
+                <div class="col-sm-7">
+                  <label class="form-label" for="productModel">Select model</label>
+                  <select id="productModel" name="productModel" class="form-select" required></select>
+                </div>
+              </div>
+              <hr>
+              <p id="product-description" class="text-secondary"></p>
+              <p class="small mb-3"><i class="bi bi-box-seam" aria-hidden="true"></i> <span id="product-stock"></span> &middot; Free delivery on orders over $600</p>
+              <div class="row g-3 align-items-end">
+                <div class="col-6 col-sm-4">
+                  <label class="form-label" for="productQty">Quantity</label>
+                  <input id="productQty" name="productQty" class="form-control" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" required data-rules="quantity" aria-describedby="qty-help">
+                </div>
+                <div class="col-auto"><button type="submit" class="btn btn-aag btn-lg"><i class="bi bi-cart-plus" aria-hidden="true"></i> Add To Cart</button></div>
+              </div>
+              <div id="qty-help" class="form-text">Choose 1 to 10.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Similar products ===== -->
+    <section class="page-section page-section--tint" data-product-only aria-labelledby="similar-title">
+      <div class="container">
+        <h2 id="similar-title" class="aag-section-title">Similar Products</h2>
+        <hr class="aag-rule">
+        <div id="similar-list" class="row g-3"></div>
+      </div>
+    </section>
+
+    <!-- ===== Reviews ===== -->
+    <section id="reviews" class="page-section" data-product-only aria-labelledby="reviews-title">
+      <div class="container" style="max-width: 52rem">
+        <h2 id="reviews-title" class="display-6 mb-3">Reviews</h2>
+        <p class="small text-secondary">Sample reviews for this demonstration site.</p>
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-simple text-center py-4">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="shop.html">Shop</a><a href="#help-panel" data-bs-toggle="offcanvas" role="button">Help</a></nav>
+    <p class="mt-3 mb-0 small text-secondary"><i class="bi bi-c-circle" aria-hidden="true"></i> <span data-year>2026</span> Aotearoa Adventure Gear</p>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/site-chrome.js"></script>
+  <script src="js/product-page.js"></script>
+</body>
+</html>

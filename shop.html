@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Shop page: Aotearoa Adventure Gear. Layout follows wireframes/02-ShopPage.png -->
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Aotearoa Adventure Gear</title>
+  <meta name="description" content="Browse tents, packs, boots, jackets and camp gear. Search, filter by category and price, and sort.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/custom-theme.css">
+  <link rel="stylesheet" href="css/custom-layout.css">
+  <link rel="stylesheet" href="css/custom-components.css">
+</head>
+<body data-page="shop">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><img src="images/logo.png" alt="Aotearoa Adventure Gear, go to the home page"></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Show or hide the menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-lg-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="#help-panel" data-bs-toggle="offcanvas" role="button" aria-controls="help-panel">Help</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-aag cart-button" href="cart.html"><i class="bi bi-cart3" aria-hidden="true"></i> Your Cart <span class="badge rounded-pill" data-cart-count>0</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero with search ===== -->
+    <section class="hero hero--search" aria-labelledby="shop-title">
+      <div class="container">
+        <h1 id="shop-title">Find the right gear for your next adventure</h1>
+        <hr class="aag-rule">
+        <form id="shop-search-form" class="search-form" role="search" novalidate>
+          <div class="input-group input-group-lg">
+            <span class="input-group-text bg-white" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <label class="visually-hidden" for="shopSearch">Search products</label>
+            <input id="shopSearch" name="q" type="search" class="form-control" placeholder="Search..." maxlength="60" autocomplete="off" data-rules="searchTerm">
+            <button class="btn btn-aag" type="submit">Submit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Featured categories ===== -->
+    <section class="page-section" aria-labelledby="categories-title">
+      <div class="container">
+        <h2 id="categories-title" class="aag-section-title">Featured Categories</h2>
+        <p class="text-center text-secondary mb-0">Choose a category to narrow the range.</p>
+        <hr class="aag-rule">
+        <div class="row g-3 justify-content-center">
+          <div class="col-6 col-md-3"><a class="category-card" href="shop.html?cat=camp#products"><img src="images/scenes/scene-camp.svg" alt=""><span class="category-card__label">Camp &amp; Shelter</span></a></div>
+          <div class="col-6 col-md-3"><a class="category-card" href="shop.html?cat=hike#products"><img src="images/scenes/scene-hike.svg" alt=""><span class="category-card__label">Hike &amp; Trek</span></a></div>
+          <div class="col-6 col-md-3"><a class="category-card" href="shop.html?cat=climb#products"><img src="images/scenes/scene-climb.svg" alt=""><span class="category-card__label">Climb &amp; Layers</span></a></div>
+          <div class="col-6 col-md-3"><a class="category-card category-card--cta" href="shop.html#products">Shop Now</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter with picture ===== -->
+    <section class="page-section--tint" aria-labelledby="newsletter-title">
+      <div class="container-fluid px-0">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-md-4 newsletter-split__media"><img src="images/scenes/scene-ridge.svg" alt="An alpine ridge line above forest"></div>
+          <div class="col-md-8 p-4 p-lg-5">
+            <h2 id="newsletter-title" class="display-6">Newsletter</h2>
+            <form class="row g-2 align-items-start" action="#" method="post" data-newsletter novalidate>
+              <div class="col-sm">
+                <label for="newsletterEmail" class="visually-hidden">Email address</label>
+                <input id="newsletterEmail" name="email" type="email" class="form-control" placeholder="Email address" required maxlength="254" autocomplete="email" data-rules="email">
+              </div>
+              <div class="col-sm-auto"><button type="submit" class="btn btn-aag w-100">Subscribe</button></div>
+              <p class="alert alert-success d-none mt-2 mb-0" role="status" data-newsletter-note></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Product list with filters (search.js is not needed: shop-page.js handles it) ===== -->
+    <section id="products" class="page-section" aria-labelledby="products-title">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h2 id="products-title" class="display-6">Find your gear</h2>
+            <p class="text-secondary">Filter by category and price, then sort the results. Prices include GST.</p>
+            <form id="filter-form" class="filter-bar mb-3" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="filterCategory">Category</label>
+                <select id="filterCategory" name="filterCategory" class="form-select"><option value="all">All categories</option></select>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-6">
+                  <label class="form-label" for="filterMin">Min price ($)</label>
+                  <input id="filterMin" name="filterMin" type="number" class="form-control" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="0" data-rules="currency">
+                </div>
+                <div class="col-6">
+                  <label class="form-label" for="filterMax">Max price ($)</label>
+                  <input id="filterMax" name="filterMax" type="number" class="form-control" min="0" max="100000" step="0.01" inputmode="decimal" placeholder="600" data-rules="currency">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="filterSort">Sort by</label>
+                <select id="filterSort" name="filterSort" class="form-select">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                  <option value="rating">Best rated</option>
+                  <option value="name">Name A to Z</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button type="submit" class="btn btn-aag">Apply filters</button>
+                <button type="button" id="reset-filters" class="btn btn-aag-light">Reset filters</button>
+              </div>
+            </form>
+            <button id="browse-all" type="button" class="btn btn-aag-outline" aria-expanded="false" aria-controls="product-list">Browse all</button>
+          </div>
+          <div class="col-lg-8">
+            <p id="results-count" class="text-secondary" role="status" aria-live="polite"></p>
+            <div id="product-list" class="product-list"></div>
+            <noscript><p class="alert alert-warning">Turn on JavaScript to see the product list.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-simple text-center py-4">
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#about">About</a><a href="shop.html">Shop</a><a href="#help-panel" data-bs-toggle="offcanvas" role="button">Help</a></nav>
+    <p class="mt-3 mb-0 small text-secondary"><i class="bi bi-c-circle" aria-hidden="true"></i> <span data-year>2026</span> Aotearoa Adventure Gear</p>
+  </footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/site-chrome.js"></script>
+  <script src="js/shop-page.js"></script>
+</body>
+</html>
