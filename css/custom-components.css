@@ -1,0 +1,50 @@
+/* ==========================================================================
+   custom-components.css  -  Aotearoa Adventure Gear
+   Interactive components: floating navigation anchor, form validation states, sale banner, print.
+   ========================================================================== */
+
+/* ---- Floating anchor (home page navigation helper) -------------------------- */
+.floating-anchor { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 1500; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; }
+.floating-anchor__menu {
+  list-style: none; margin: 0; padding: 0.5rem; background: #fff; border: 1px solid var(--aag-sky); border-radius: 1rem;
+  box-shadow: var(--aag-shadow); min-width: 12.5rem; opacity: 0; visibility: hidden; transform: translateY(0.8rem) scale(0.96);
+  transform-origin: bottom right; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+.floating-anchor.is-open .floating-anchor__menu { opacity: 1; visibility: visible; transform: none; }
+.floating-anchor__link { display: flex; align-items: center; gap: 0.6rem; width: 100%; border: 0; background: transparent; text-align: left;
+  padding: 0.55rem 0.8rem; border-radius: 0.6rem; color: var(--aag-spruce); font-weight: 700; text-decoration: none; }
+.floating-anchor__link:hover, .floating-anchor__link:focus-visible { background: var(--aag-mist); color: var(--aag-spruce); }
+.floating-anchor__link[aria-current="true"] { background: var(--aag-spruce); color: #fff; }
+.floating-anchor__link .bi { font-size: 1.05rem; }
+.floating-anchor__fab { position: relative; width: 3.9rem; height: 3.9rem; border: 0; border-radius: 50%; background: var(--aag-spruce); color: #fff;
+  box-shadow: 0 0.5rem 1.2rem rgba(31, 49, 51, 0.35); display: grid; place-items: center; padding: 0; transition: transform 0.2s ease, background 0.2s; }
+.floating-anchor__fab:hover { background: var(--aag-steel-dark); transform: scale(1.06); }
+.floating-anchor__fab .bi { font-size: 1.5rem; transition: transform 0.25s ease; }
+.floating-anchor.is-open .floating-anchor__fab .bi { transform: rotate(180deg); }
+.floating-anchor__ring { position: absolute; inset: -0.3rem; width: calc(100% + 0.6rem); height: calc(100% + 0.6rem); transform: rotate(-90deg); pointer-events: none; }
+.floating-anchor__ring circle { fill: none; stroke-width: 3.5; }
+.floating-anchor__ring .ring-bg { stroke: rgba(75, 118, 146, 0.25); }
+.floating-anchor__ring .ring-fg { stroke: var(--aag-accent); stroke-linecap: round; transition: stroke-dashoffset 0.12s linear; }
+.floating-anchor__label { position: absolute; right: 4.6rem; top: 50%; transform: translateY(-50%); background: var(--aag-ink); color: #fff; font-size: 0.78rem; font-weight: 700;
+  padding: 0.25rem 0.6rem; border-radius: 0.4rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.floating-anchor__fab:hover + .floating-anchor__label, .floating-anchor__fab:focus-visible + .floating-anchor__label { opacity: 1; }
+.floating-anchor.is-open .floating-anchor__label { opacity: 0 !important; }      /* the open menu already says what the button does */
+
+/* ---- Validation states -------------------------------------------------------- */
+.was-touched .form-control:invalid, .form-control.is-invalid, .form-select.is-invalid { border-color: var(--aag-danger); background-image: none; }
+.form-control.is-valid, .form-select.is-valid { border-color: var(--aag-success); background-image: none; }
+.field-hint { font-size: 0.85rem; color: #4d6469; }
+.field-status { font-size: 0.85rem; font-weight: 700; color: var(--aag-success); display: none; }
+.is-valid ~ .field-status { display: block; }
+.form-control[aria-invalid="true"] { border-color: var(--aag-danger); }
+
+/* ---- Sale / offer strip ----------------------------------------------------------- */
+.offer-strip { background: var(--aag-spruce); color: #fff; text-align: center; padding: 0.45rem 1rem; font-size: 0.9rem; }
+.offer-strip strong { color: #ffd9a8; }
+
+/* ---- Modal confirmation ----------------------------------------------------------- */
+.order-number { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--aag-spruce); letter-spacing: 0.06em; }
+
+@media print {
+  .site-header, .floating-anchor, .aag-toast-area, .checkout-steps, .btn { display: none !important; }
+}

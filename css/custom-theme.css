@@ -1,0 +1,167 @@
+/* ==========================================================================
+   custom-theme.css  -  Aotearoa Adventure Gear
+   Brand tokens, typography and base component styling layered on top of Bootstrap 5.3.
+   Palette is derived from the supplied logo: deep spruce #2F4B4D and steel blue #4B7692,
+   with tints for backgrounds and one warm accent used only for offers and call-outs.
+   ========================================================================== */
+
+/* ---- Web fonts (self-hosted so pages work offline, no CDN) --------------- */
+@font-face { font-family: "Lato"; font-weight: 300; font-style: normal; font-display: swap;
+  src: url("fonts/lato-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/lato-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/lato-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+
+/* ---- Design tokens --------------------------------------------------------- */
+:root {
+  --aag-spruce: #2f4b4d;
+  --aag-spruce-dark: #213739;
+  --aag-steel: #4b7692;
+  --aag-steel-dark: #365a73;      /* text-safe steel (AA on white) */
+  --aag-mist: #e6eef1;
+  --aag-sky: #cfe0e8;
+  --aag-snow: #f7fafb;
+  --aag-ink: #1f3133;
+  --aag-sand: #e9dcc3;
+  --aag-accent: #d9822b;          /* offers and badges only */
+  --aag-accent-dark: #8a4a0f;     /* accent text on light backgrounds */
+  --aag-danger: #b3261e;
+  --aag-success: #1f7a4d;
+  --aag-radius: 0.6rem;
+  --aag-shadow: 0 0.35rem 1.1rem rgba(31, 49, 51, 0.12);
+
+  --bs-body-font-family: "Lato", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --bs-body-color: var(--aag-ink);
+  --bs-body-bg: #ffffff;
+  --bs-primary: var(--aag-spruce);
+  --bs-primary-rgb: 47, 75, 77;
+  --bs-link-color: var(--aag-steel-dark);
+  --bs-link-color-rgb: 54, 90, 115;          /* Bootstrap 5.3 builds link colours from the -rgb tokens */
+  --bs-link-hover-color: var(--aag-spruce);
+  --bs-link-hover-color-rgb: 47, 75, 77;
+  --bs-border-radius: var(--aag-radius);
+}
+
+/* ---- Typography ------------------------------------------------------------ */
+body { font-weight: 400; line-height: 1.6; }
+h1, h2, h3, h4, h5, .aag-heading {
+  font-family: "Montserrat", "Lato", system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--aag-spruce);
+  letter-spacing: 0.01em;
+}
+.aag-lead { font-weight: 300; font-size: 1.15rem; color: var(--aag-steel-dark); }
+.aag-eyebrow {
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 700;
+  color: var(--aag-accent-dark);
+}
+.aag-section-title { font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem); text-align: center; margin-bottom: 0.4rem; }
+.aag-rule { width: 6rem; height: 3px; border: 0; background: var(--aag-steel); opacity: 1; margin: 0.8rem auto 1.6rem; }
+
+/* ---- Accessibility helpers ------------------------------------------------- */
+.skip-link {
+  position: absolute; left: 0.75rem; top: -4rem; z-index: 2000; padding: 0.6rem 1rem;
+  background: var(--aag-spruce); color: #fff; border-radius: 0 0 var(--aag-radius) var(--aag-radius);
+}
+.skip-link:focus { top: 0; color: #fff; }
+:focus-visible { outline: 3px solid var(--aag-accent); outline-offset: 2px; }
+
+/* ---- Buttons --------------------------------------------------------------- */
+.btn-aag {
+  --bs-btn-color: #fff; --bs-btn-bg: var(--aag-spruce); --bs-btn-border-color: var(--aag-spruce);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--aag-steel-dark); --bs-btn-hover-border-color: var(--aag-steel-dark);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--aag-spruce-dark); --bs-btn-active-border-color: var(--aag-spruce-dark);
+  --bs-btn-disabled-bg: var(--aag-steel); --bs-btn-disabled-border-color: var(--aag-steel);
+  --bs-btn-focus-shadow-rgb: 75, 118, 146;
+  font-weight: 700; letter-spacing: 0.03em;
+}
+.btn-aag-outline {
+  --bs-btn-color: var(--aag-spruce); --bs-btn-border-color: var(--aag-spruce);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--aag-spruce); --bs-btn-hover-border-color: var(--aag-spruce);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--aag-spruce-dark); --bs-btn-active-border-color: var(--aag-spruce-dark);
+  font-weight: 700;
+}
+.btn-aag-light {
+  --bs-btn-color: var(--aag-ink); --bs-btn-bg: var(--aag-mist); --bs-btn-border-color: var(--aag-mist);
+  --bs-btn-hover-color: var(--aag-ink); --bs-btn-hover-bg: var(--aag-sky); --bs-btn-hover-border-color: var(--aag-sky);
+}
+.btn-aag-accent {
+  --bs-btn-color: var(--aag-ink); --bs-btn-bg: var(--aag-accent); --bs-btn-border-color: var(--aag-accent);
+  --bs-btn-hover-color: var(--aag-ink); --bs-btn-hover-bg: #e8993f; --bs-btn-hover-border-color: #e8993f;
+  font-weight: 700;
+}
+
+/* ---- Header / navigation ---------------------------------------------------- */
+.site-header { background: #fff; border-bottom: 1px solid var(--aag-sky); position: sticky; top: 0; z-index: 1030; }
+.site-header .navbar-brand img { height: 3.1rem; width: auto; }
+.site-header .nav-link { color: var(--aag-spruce); font-weight: 700; padding-inline: 0.9rem; position: relative; }
+.site-header .nav-link:hover, .site-header .nav-link:focus { color: var(--aag-steel-dark); }
+.site-header .nav-link.active::after {
+  content: ""; position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0.25rem; height: 3px; background: var(--aag-steel); border-radius: 2px;
+}
+.header-search .form-control { border-color: var(--aag-steel); min-width: 13rem; }
+.cart-button .badge { background: var(--aag-accent); color: var(--aag-ink); margin-left: 0.25rem; }
+
+/* ---- Ratings ---------------------------------------------------------------- */
+.aag-stars { color: #b3600d; white-space: nowrap; letter-spacing: 0.05em; }   /* darker amber: 4.5:1 on white so the stars are easy to see */
+.aag-stars .bi { font-size: 0.95em; }
+.aag-rating-count { color: var(--aag-steel-dark); font-size: 0.85rem; }
+
+/* ---- Product cards ----------------------------------------------------------- */
+.product-card {
+  background: #fff; border: 1px solid var(--aag-sky); border-radius: var(--aag-radius); overflow: hidden;
+  height: 100%; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product-card:hover, .product-card:focus-within { transform: translateY(-3px); box-shadow: var(--aag-shadow); }
+.product-card__media { background: var(--aag-mist); display: block; }
+.product-card__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.product-card__body { padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.product-card__name { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 0.98rem; color: var(--aag-spruce); margin: 0; }
+.product-card__name a { color: inherit; text-decoration: none; }
+.product-card__name a::after { content: ""; position: absolute; inset: 0; }   /* whole card is clickable */
+.product-card { position: relative; }
+.product-card__price { font-weight: 700; font-size: 1.1rem; color: var(--aag-ink); }
+.product-card__actions { margin-top: auto; padding-top: 0.6rem; position: relative; z-index: 2; }
+.badge-offer { background: var(--aag-accent); color: var(--aag-ink); font-weight: 700; }
+
+/* ---- Forms ------------------------------------------------------------------- */
+.form-label { font-weight: 700; color: var(--aag-spruce); margin-bottom: 0.25rem; }
+.form-control, .form-select { border-color: #9db4c0; padding: 0.6rem 0.8rem; }
+.form-control:focus, .form-select:focus { border-color: var(--aag-steel); box-shadow: 0 0 0 0.25rem rgba(75, 118, 146, 0.3); }
+.form-text { color: #4d6469; }
+.invalid-feedback { font-weight: 700; color: var(--aag-danger); }
+.form-error-summary { border-left: 6px solid var(--aag-danger); background: #fdf1f0; color: #5c1410; }
+.form-error-summary a { color: #5c1410; font-weight: 700; }
+.required-mark { color: var(--aag-danger); }
+
+/* ---- Footer ------------------------------------------------------------------ */
+.site-footer { background: var(--aag-spruce); color: #dfeaee; }
+.site-footer h3 { color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.9rem; }
+.site-footer a { color: #cfe0e8; text-decoration: none; }
+.site-footer a:hover, .site-footer a:focus { color: #fff; text-decoration: underline; }
+.site-footer address { font-style: normal; color: #b8cdd5; }
+.site-footer .footer-logo { height: 4.2rem; width: auto; }
+.footer-simple { border-top: 1px solid var(--aag-sky); background: #fff; }
+.footer-simple a { color: var(--aag-steel-dark); text-decoration: none; padding: 0 0.7rem; font-weight: 700; }
+.footer-simple a + a { border-left: 1px solid var(--aag-sky); }
+.footer-simple a:hover { color: var(--aag-spruce); text-decoration: underline; }
+.social-links a { display: inline-flex; width: 2.4rem; height: 2.4rem; align-items: center; justify-content: center;
+  border: 1px solid #4b7692; border-radius: 50%; margin-right: 0.4rem; }
+.social-links a:hover { background: var(--aag-steel); border-color: var(--aag-steel); text-decoration: none; }
+
+/* ---- Toasts ------------------------------------------------------------------ */
+.aag-toast-area { position: fixed; right: 1rem; bottom: 5.5rem; z-index: 2100; display: flex; flex-direction: column; gap: 0.5rem; max-width: min(24rem, 92vw); }
+.aag-toast { background: var(--aag-spruce); color: #fff; border-radius: var(--aag-radius); padding: 0.75rem 1rem;
+  box-shadow: var(--aag-shadow); display: flex; gap: 0.6rem; align-items: flex-start; animation: aag-pop 0.25s ease-out; }
+.aag-toast--error { background: var(--aag-danger); }
+.aag-toast--success { background: var(--aag-success); }
+@keyframes aag-pop { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
