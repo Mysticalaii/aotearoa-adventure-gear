@@ -38,7 +38,7 @@ css/        bootstrap.min.css, bootstrap-icons.min.css, fonts/, custom-theme.css
 js/         bootstrap.bundle.min.js (framework), products-data.js, cart-store.js, validation.js, site-chrome.js,
             carousel-featured.js, floating-anchor.js, order-summary.js, home-page.js, shop-page.js,
             product-page.js, cart-page.js, shipping-page.js, payment-page.js
-images/     logo.png, logo-white.png, favicon.png, products/*.svg, scenes/*.svg
+images/     logo.png, logo-white.png, favicon.png, products/*.jpg, scenes/*.jpg
 wireframes/ the six supplied wireframes and the supplied logo
 ```
 
@@ -49,7 +49,7 @@ Custom CSS is kept only in the three `custom-*.css` files. Responsive breakpoint
 * HTML5 structural elements, CSS3, native JavaScript (no jQuery).
 * UI framework: **Bootstrap 5.3.9** and **Bootstrap Icons 1.13.2** (stored locally, MIT licence).
 * Web fonts: **Lato** and **Montserrat** via Fontsource (stored locally, SIL Open Font Licence 1.1).
-* Product pictures and scenes are original SVG illustrations drawn for this project; the logo is the client's supplied logo.
+* The category photos are from Unsplash. The product photos come from Wikimedia Commons and show examples of the equipment in this fictional catalogue. See THIRD-PARTY.md for photographers, sources and licences. The client supplied the logo.
 
 See `THIRD-PARTY.md` for licences.
 

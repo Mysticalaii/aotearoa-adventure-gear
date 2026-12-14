@@ -40,7 +40,7 @@
 
     doc.title = product.name + ' | Aotearoa Adventure Gear';
     doc.getElementById('product-image').src = product.image;
-    doc.getElementById('product-image').alt = product.name + ' (illustration)';
+    doc.getElementById('product-image').alt = product.imageAlt;
     doc.getElementById('product-title').textContent = product.name;
     doc.getElementById('product-rating').innerHTML = AAG.stars(product.rating) + ' <a href="#reviews" class="ms-2">' + AAG.reviewCount(product) + ' reviews</a>';
     doc.getElementById('product-description').textContent = product.description;

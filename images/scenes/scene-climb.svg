@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t d"><title id="t">Climber ascending an alpine ridge at sunrise</title><desc id="d">Climber ascending an alpine ridge at sunrise</desc><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B77A"/><stop offset=".55" stop-color="#F6DFC0"/><stop offset="1" stop-color="#CFE0E8"/></linearGradient></defs>
-<rect width="1200" height="800" fill="url(#c)"/><circle cx="260" cy="300" r="90" fill="#FFF3D6" opacity=".9"/>
-<polygon points="100,800 560,90 1000,800" fill="#4B7692"/><polygon points="560,90 700,300 620,270 560,360 500,260 430,300" fill="#F7FAFB"/>
-<polygon points="560,90 1000,800 780,800" fill="#2F4B4D" opacity=".35"/>
-<polygon points="700,800 1000,320 1200,800" fill="#2F4B4D"/><polygon points="1000,320 1070,430 1010,410 975,460 940,410" fill="#F7FAFB"/>
-<path d="M470 800 L520 640 L575 610 L600 500 L640 430" fill="none" stroke="#D9822B" stroke-width="10" stroke-dasharray="3 22" stroke-linecap="round"/>
-<circle cx="643" cy="426" r="12" fill="#D9822B"/><rect x="633" y="437" width="20" height="30" rx="8" fill="#D9822B"/>
-<polygon points="0,800 0,700 300,740 600,720 800,780 800,800" fill="#3E6B57"/></svg>

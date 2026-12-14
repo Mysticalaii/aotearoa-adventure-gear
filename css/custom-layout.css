@@ -147,3 +147,12 @@
   .site-header .navbar-brand img { height: 2.6rem; }
   .aag-toast-area { right: 0.5rem; left: 0.5rem; max-width: none; }
 }
+
+/* Keep complete products in view, even in the landscape carousel. */
+.product-card__media, .product-detail__media, .cart-line img, .product-row img { background: #fff; }
+.product-card__media img, .product-detail__media img, .product-row img, .cart-line img,
+.popular-grid .product-card--lead .product-card__media img { object-fit: contain; padding: 4%; }
+.product-row img, .cart-line img { padding: 2%; }
+.hero__tile figcaption { background: linear-gradient(transparent, rgba(10, 25, 26, .88)); padding-top: 2.5rem; pointer-events: none; }
+.category-card img[src$="scene-hike.jpg"] { object-position: 75% center; }
+.category-card img[src$="scene-climb.jpg"] { object-position: 30% center; }

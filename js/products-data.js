@@ -22,9 +22,9 @@
 
   /** Shop categories shown on the shop page. */
   AAG.categories = [
-    { id: 'camp',  name: 'Camp & Shelter', image: 'images/scenes/scene-camp.svg',  blurb: 'Tents, sleeping bags and camp kitchens.' },
-    { id: 'hike',  name: 'Hike & Trek',    image: 'images/scenes/scene-hike.svg',  blurb: 'Packs, boots and trail essentials.' },
-    { id: 'climb', name: 'Climb & Layers', image: 'images/scenes/scene-climb.svg', blurb: 'Technical layers and climbing safety.' }
+    { id: 'camp',  name: 'Camp & Shelter', image: 'images/scenes/scene-camp.jpg',  blurb: 'Tents, sleeping bags and camp kitchens.' },
+    { id: 'hike',  name: 'Hike & Trek',    image: 'images/scenes/scene-hike.jpg',  blurb: 'Packs, boots and trail essentials.' },
+    { id: 'climb', name: 'Climb & Layers', image: 'images/scenes/scene-climb.jpg', blurb: 'Technical layers and climbing safety.' }
   ];
 
   /** Discount codes (demonstration). type: percent or fixed; minSpend is checked against the goods subtotal. */
@@ -37,7 +37,7 @@
   AAG.products = [
     {
       id: 'ruapehu-3p-tent', name: 'Ruapehu 3P Alpine Tent', category: 'camp', price: 549, rating: 4.6, featured: true, popular: 1,
-      image: 'images/products/tent.svg', stock: 14,
+      image: 'images/products/tent.jpg', imageAlt: 'An orange and cream dome tent pitched in woodland', stock: 14,
       summary: 'Four-season, three-person tent that shrugs off alpine wind.',
       description: 'A freestanding four-season tent built for exposed ridgelines and sudden Southern Alps weather. Colour-coded poles pitch in under five minutes, the fly sheds heavy rain, and two porches keep wet packs out of the sleeping area.',
       models: [{ label: '2 person', delta: -120 }, { label: '3 person', delta: 0 }, { label: '4 person', delta: 90 }],
@@ -48,7 +48,7 @@
     },
     {
       id: 'tararua-55-pack', name: 'Tararua 55L Trekking Pack', category: 'hike', price: 289, rating: 4.7, featured: true, popular: 2,
-      image: 'images/products/backpack.svg', stock: 22,
+      image: 'images/products/backpack.jpg', imageAlt: 'A green trekking backpack with side pockets and a hip belt', stock: 22,
       summary: 'Comfortable 55 litre pack with an adjustable back system.',
       description: 'A balanced multi-day pack with a ventilated back panel, hip belt pockets and a built-in rain cover. The torso length adjusts without tools so it fits whether you carry a day hut kit or a week of food.',
       models: [{ label: '45 litre', delta: -30 }, { label: '55 litre', delta: 0 }, { label: '65 litre', delta: 30 }],
@@ -59,7 +59,7 @@
     },
     {
       id: 'kaikoura-hiking-boots', name: 'Kaikoura Waterproof Hiking Boots', category: 'hike', price: 329, rating: 4.5, featured: true, popular: 3,
-      image: 'images/products/boots.svg', stock: 18,
+      image: 'images/products/boots.jpg', imageAlt: 'A pair of brown hiking boots on sandstone', stock: 18,
       summary: 'Grippy, waterproof leather boots for rough tracks.',
       description: 'Waterproof leather boots with a rugged outsole for loose scree and muddy bush tracks. Ankle support is firm without feeling stiff, and the cushioned midsole copes with long carries.',
       models: [{ label: "Women's EU 38 to 40", delta: 0 }, { label: "Men's EU 41 to 43", delta: 0 }, { label: "Men's EU 44 to 47", delta: 0 }],
@@ -70,7 +70,7 @@
     },
     {
       id: 'fiordland-rain-jacket', name: 'Fiordland Rain Shell Jacket', category: 'climb', price: 399, rating: 4.8, featured: true, popular: 4,
-      image: 'images/products/jacket.svg', stock: 25,
+      image: 'images/products/jacket.jpg', imageAlt: 'A red hooded waterproof jacket on a mannequin', stock: 25,
       summary: 'Fully taped, breathable shell for Fiordland-grade rain.',
       description: 'A three-layer waterproof shell with fully taped seams, an adjustable helmet-compatible hood and pit zips to dump heat on the climb. It packs into its own pocket for the summit push.',
       models: [{ label: 'Small', delta: 0 }, { label: 'Medium', delta: 0 }, { label: 'Large', delta: 0 }, { label: 'X-Large', delta: 0 }],
@@ -81,7 +81,7 @@
     },
     {
       id: 'aoraki-sleeping-bag', name: 'Aoraki -5C Sleeping Bag', category: 'camp', price: 259, rating: 4.4, featured: true, popular: 5,
-      image: 'images/products/sleeping-bag.svg', stock: 16,
+      image: 'images/products/sleeping-bag.jpg', imageAlt: 'An unrolled blue and yellow mummy sleeping bag', stock: 16,
       summary: 'Warm mummy bag rated to minus five degrees.',
       description: 'A down-blend mummy bag with a draught collar and a full-length zip. It compresses small, and the water-resistant shell copes with tent condensation on cold mornings.',
       models: [{ label: '-5C comfort', delta: 0 }, { label: '-10C extreme', delta: 60 }],
@@ -92,7 +92,7 @@
     },
     {
       id: 'kea-camp-stove', name: 'Kea Compact Camp Stove', category: 'camp', price: 119, rating: 4.3, featured: true,
-      image: 'images/products/stove.svg', stock: 30,
+      image: 'images/products/stove.jpg', imageAlt: 'A compact camp stove mounted on a red fuel canister', stock: 30,
       summary: 'Fast-boiling stove that packs down to the size of a mug.',
       description: 'A compact canister stove with a wind-resistant burner and fine flame control. Boils a litre in about three and a half minutes in calm conditions.',
       models: [{ label: 'Stove only', delta: 0 }, { label: 'With 1L pot set', delta: 40 }],
@@ -103,7 +103,7 @@
     },
     {
       id: 'alpine-carbon-poles', name: 'Alpine Carbon Trekking Poles', category: 'hike', price: 129, rating: 4.5, popular: 6,
-      image: 'images/products/poles.svg', stock: 28,
+      image: 'images/products/poles.jpg', imageAlt: 'A pair of collapsed trekking poles with wrist straps', stock: 28,
       summary: 'Ultralight carbon poles with quick-lock adjusters.',
       description: 'Carbon fibre poles weighing less than 450 g a pair, with cork-blend grips, quick-lock adjusters and carbide tips for steady footing on steep descents.',
       models: [{ label: 'Standard 110 to 130 cm', delta: 0 }, { label: 'Short 100 to 120 cm', delta: 0 }],
@@ -114,7 +114,7 @@
     },
     {
       id: 'tui-headlamp', name: 'Tui 400 Lumen Headlamp', category: 'camp', price: 79, rating: 4.6, popular: 7,
-      image: 'images/products/headlamp.svg', stock: 40,
+      image: 'images/products/headlamp.jpg', imageAlt: 'A red and black LED headlamp with its head strap', stock: 40,
       summary: 'Rechargeable headlamp with a red night mode.',
       description: 'A rechargeable headlamp with spot and flood beams, a red night mode and an IPX6 waterproof rating. A single charge runs eight hours on medium.',
       models: [{ label: '400 lumen', delta: 0 }, { label: '800 lumen', delta: 30 }],
@@ -125,7 +125,7 @@
     },
     {
       id: 'rimu-insulated-bottle', name: 'Rimu Insulated Bottle', category: 'hike', price: 34, rating: 4.7, popular: 8,
-      image: 'images/products/bottle.svg', stock: 60,
+      image: 'images/products/bottle.jpg', imageAlt: 'A red insulated bottle standing on sandstone', stock: 60,
       summary: 'Double-wall steel bottle that keeps drinks hot or cold.',
       description: 'A double-wall stainless steel bottle that keeps drinks hot for 12 hours or cold for 24. The wide mouth fits ice cubes and the lid doubles as a cup.',
       models: [{ label: '750 mL', delta: -4 }, { label: '1 litre', delta: 0 }],
@@ -136,7 +136,7 @@
     },
     {
       id: 'merino-base-layer', name: 'Merino Base Layer Top', category: 'climb', price: 119, rating: 4.8, popular: 9,
-      image: 'images/products/base-layer.svg', stock: 35,
+      image: 'images/products/base-layer.jpg', imageAlt: 'A black long-sleeved thermal base layer top', stock: 35,
       summary: '100% merino wool, warm, soft and odour resistant.',
       description: 'A 200 gsm New Zealand merino base layer that stays warm when damp and resists odour over multi-day trips. Flat-lock seams avoid rubbing under a pack.',
       models: [{ label: 'Small', delta: 0 }, { label: 'Medium', delta: 0 }, { label: 'Large', delta: 0 }],
@@ -147,7 +147,7 @@
     },
     {
       id: 'rakiura-climbing-helmet', name: 'Rakiura Climbing Helmet', category: 'climb', price: 149, rating: 4.5,
-      image: 'images/products/helmet.svg', stock: 20,
+      image: 'images/products/helmet.jpg', imageAlt: 'A ventilated black climbing helmet with an orange crown', stock: 20,
       summary: 'Lightweight, ventilated helmet certified for climbing.',
       description: 'An EPS-foam climbing helmet with a durable shell, large vents and a simple dial-fit system. Headlamp clips keep your light secure.',
       models: [{ label: 'Small / Medium', delta: 0 }, { label: 'Medium / Large', delta: 0 }],
@@ -158,7 +158,7 @@
     },
     {
       id: 'pathfinder-compass-set', name: 'Pathfinder Compass and Map Set', category: 'hike', price: 39, rating: 4.4,
-      image: 'images/products/compass.svg', stock: 45,
+      image: 'images/products/compass.jpg', imageAlt: 'A clear baseplate compass on a contour map', stock: 45,
       summary: 'Liquid-filled compass with a waterproof topo map case.',
       description: 'A baseplate compass with a luminous bezel and declination adjustment, plus a waterproof map case. Essential navigation backup when batteries fail.',
       models: [{ label: 'Compass only', delta: -10 }, { label: 'Compass and map case', delta: 0 }],

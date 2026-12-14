@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="t d"><title id="t">Climbing helmet</title><desc id="d">Illustration of a climbing helmet</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EEF1"/><stop offset="1" stop-color="#CFE0E8"/></linearGradient></defs>
-<rect width="600" height="450" fill="url(#bg)"/><circle cx="470" cy="90" r="120" fill="#fff" opacity=".35"/>
-<ellipse cx="300" cy="395" rx="190" ry="20" fill="#2F4B4D" opacity=".18"/>
-<path d="M110 270 C110 130 190 80 300 80 C410 80 490 130 490 270 Z" fill="#D9822B"/>
-<path d="M110 270 C110 235 120 225 140 222 L460 222 C480 225 490 235 490 270 Z" fill="#B5562B"/>
-<g fill="#1F3133" opacity=".85"><rect x="205" y="112" width="34" height="62" rx="17"/><rect x="283" y="100" width="34" height="74" rx="17"/><rect x="361" y="112" width="34" height="62" rx="17"/></g>
-<path d="M130 285 C150 345 210 360 240 330 M470 285 C450 345 390 360 360 330" fill="none" stroke="#2F4B4D" stroke-width="12" stroke-linecap="round"/>
-<rect x="255" y="322" width="90" height="38" rx="14" fill="#2F4B4D"/><rect x="288" y="332" width="24" height="18" rx="5" fill="#E9DCC3"/></svg>

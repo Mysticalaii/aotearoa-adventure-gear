@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="t d"><title id="t">Insulated bottle</title><desc id="d">Illustration of a insulated bottle</desc><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EEF1"/><stop offset="1" stop-color="#CFE0E8"/></linearGradient></defs>
-<rect width="600" height="450" fill="url(#bg)"/><circle cx="470" cy="90" r="120" fill="#fff" opacity=".35"/>
-<ellipse cx="300" cy="395" rx="190" ry="20" fill="#2F4B4D" opacity=".18"/>
-<rect x="255" y="55" width="90" height="48" rx="12" fill="#1F3133"/>
-<rect x="272" y="40" width="56" height="26" rx="12" fill="#D9822B"/>
-<path d="M240 100 L360 100 C390 120 390 150 390 180 L390 350 C390 372 375 380 355 380 L245 380 C225 380 210 372 210 350 L210 180 C210 150 210 120 240 100Z" fill="#4B7692"/>
-<rect x="210" y="215" width="180" height="85" fill="#2F4B4D"/>
-<path d="M255 250 L285 285 L300 262 L318 285 L345 250" fill="none" stroke="#F7FAFB" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="228" y="125" width="14" height="230" rx="7" fill="#F7FAFB" opacity=".3"/></svg>
